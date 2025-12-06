@@ -1,3 +1,4 @@
+import uuid
 from flask import Flask, jsonify, request
 from flask_sqlalchemy import SQLAlchemy
 from flask_cors import CORS
@@ -11,19 +12,19 @@ app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 db = SQLAlchemy(app)
 
 class Users(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
+    id = db.Column(db.String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
     name = db.Column(db.String(100), nullable=False)
     email = db.Column(db.String(100), nullable=False)
 
 class Threads(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
+    id = db.Column(db.String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
     incident = db.Column(db.String(100), nullable=False)
 
 class Messages(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
+    id = db.Column(db.String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
     content = db.Column(db.String(255), nullable=False)
-    id_user = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False)
-    id_threads = db.Column(db.Integer, db.ForeignKey('threads.id'), nullable=False)
+    id_user = db.Column(db.String(36), db.ForeignKey('users.id'), nullable=False)
+    id_threads = db.Column(db.String(36), db.ForeignKey('threads.id'), nullable=False)
 
 # Users
 @app.route('/users', methods=['POST'])
